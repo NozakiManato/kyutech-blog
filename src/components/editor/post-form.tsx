@@ -19,7 +19,7 @@ import TextareaAutosize from "react-textarea-autosize";
 
 const formSchema = z.object({
   title: z.string().min(1, "タイトルは必須です"),
-  content: z.record(z.unknown()).optional(),
+  content: z.record(z.string(), z.unknown()).optional(),
   published: z.boolean().default(false),
 });
 
