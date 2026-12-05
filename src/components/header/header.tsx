@@ -3,7 +3,7 @@ import { buttonVariants } from "../ui/button";
 import Link from "next/link";
 import MainNav from "./main-nav";
 import { MainNavProps } from "@/types";
-import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { Show } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
 import { getUserProfile } from "@/lib/prisma/user";
 
@@ -17,7 +17,7 @@ const Header = async ({ items }: MainNavProps) => {
         <MainNav items={items} />
         <div className="flex items-center gap-4">
           <div>
-            <SignedOut>
+            <Show when="signed-out">
               <Link
                 href={"/sign-in"}
                 className={cn(
@@ -35,8 +35,8 @@ const Header = async ({ items }: MainNavProps) => {
               >
                 新規登録
               </Link>
-            </SignedOut>
-            <SignedIn>
+            </Show>
+            <Show when="signed-in">
               {profile ? (
                 <Link
                   href={`/dashboard/${profile.id}`}
@@ -47,7 +47,7 @@ const Header = async ({ items }: MainNavProps) => {
               ) : (
                 ""
               )}
-            </SignedIn>
+            </Show>
           </div>
         </div>
       </div>

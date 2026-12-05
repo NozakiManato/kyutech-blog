@@ -83,19 +83,17 @@ const RootLayout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <ClerkProvider localization={jaJP}>
-      <html lang="ja">
-        <body
-          className={cn(
-            "bg-background antialiased min-h-screen",
-            fontNotoSansJP.className
-          )}
-        >
+    <html lang="ja">
+      <body
+        className={cn(
+          "bg-background antialiased min-h-screen",
+          fontNotoSansJP.className
+        )}
+      ><ClerkProvider localization={jaJP}>
           <Providers>{children}</Providers>
           <Toaster richColors />
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider></body>
+    </html>
   );
 };
 

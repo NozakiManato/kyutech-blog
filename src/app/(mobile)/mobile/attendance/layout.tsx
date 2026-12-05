@@ -1,7 +1,7 @@
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { SignedOut } from "@clerk/nextjs";
+import { Show } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -21,7 +21,7 @@ export default function MobileLayout({
             </Link>
           </div>
         </div>
-        <SignedOut>
+        <Show when="signed-out">
           <Link
             href={"/sign-in"}
             className={cn(
@@ -37,7 +37,7 @@ export default function MobileLayout({
           >
             新規登録
           </Link>
-        </SignedOut>
+        </Show>
       </header>
       <main className="flex-1 flex items-center justify-center">
         <div className="container py-4">
